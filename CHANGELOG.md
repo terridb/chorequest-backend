@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.2](https://github.com/terridb/chorequest-backend/compare/v0.6.1...v0.6.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump org.springdoc:springdoc-openapi-starter-webmvc-ui ([333c61c](https://github.com/terridb/chorequest-backend/commit/333c61cc54c99be8ab226c21f67ed7162c1f64b4))
+* **deps:** bump org.springdoc:springdoc-openapi-starter-webmvc-ui from 3.2.0 to 3.2.1 in the production group ([dd52249](https://github.com/terridb/chorequest-backend/commit/dd52249895c566c9db75f8246d51c9c52ef73ad2))
+
 ## [0.6.1](https://github.com/terridb/chorequest-backend/compare/v0.6.0...v0.6.1) (2026-11-26)
 
 
