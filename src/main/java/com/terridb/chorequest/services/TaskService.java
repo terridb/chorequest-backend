@@ -70,7 +70,7 @@ public class TaskService {
     @Transactional
     public TaskResponseDto postTask(UUID householdId, TaskRequestDto input, String sub) {
         Household household = householdService.getHousehold(householdId);
-        householdService.requireMembership(household, sub);
+        householdService.requireAdmin(household, sub);
 
         Task task = taskMapper.toEntity(input, null);
         task.setHousehold(household);
@@ -85,7 +85,7 @@ public class TaskService {
     @Transactional
     public TaskResponseDto updateTask(UUID id, TaskPatchDto input, String sub) {
         Task task =  getTask(id);
-        householdService.requireMembership(task.getHousehold(), sub);
+        householdService.requireAdmin(task.getHousehold(), sub);
         Task patchedTask = taskMapper.patch(input, task);
 
         if (input.getStrategy() != null || input.getResponsibleMemberId() != null) {
@@ -107,7 +107,7 @@ public class TaskService {
 
     public void deleteTask(UUID id, String sub) {
         Task task = getTask(id);
-        householdService.requireMembership(task.getHousehold(), sub);
+        householdService.requireAdmin(task.getHousehold(), sub);
 
         taskRepository.delete(task);
     }
