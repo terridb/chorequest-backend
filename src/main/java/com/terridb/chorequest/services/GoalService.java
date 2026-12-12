@@ -54,7 +54,11 @@ public class GoalService {
 
     public GoalResponseDto updateGoal(UUID id, GoalPatchDto input, String sub) {
         Goal goal = getGoal(id);
-        householdService.requireMembership(goal.getHousehold(), sub);
+        householdService.requireAdmin(goal.getHousehold(), sub);
+
+        if (input.getGoalPoints() != null && input.getGoalPoints() <= goal.getCurrentPoints()) {
+            throw new BadRequestException("Goal points must be higher than the points already earned");
+        }
 
         GoalStatus inputStatus = input.getStatus();
         GoalStatus goalStatus = goal.getStatus();
@@ -80,7 +84,7 @@ public class GoalService {
 
     public GoalResponseDto postGoal(UUID householdId, GoalRequestDto input, String sub) {
         Household household = householdService.getHousehold(householdId);
-        householdService.requireMembership(household, sub);
+        householdService.requireAdmin(household, sub);
 
         if (getActiveGoalForHousehold(household).isPresent()) {
             throw new BadRequestException("Household already has an active goal");
