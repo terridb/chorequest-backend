@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.7.0](https://github.com/terridb/chorequest-backend/compare/v0.6.2...v0.7.0) (2026-12-12)
+
+
+### Features
+
+* only household admins can create and update goals, and goal points must stay above the points already earned ([20092cc](https://github.com/terridb/chorequest-backend/commit/20092cc7e20588b42bf108613bb9c8d081336396))
+* only household admins can create and update goals, and goal points must stay above the points already earned ([aa873ad](https://github.com/terridb/chorequest-backend/commit/aa873ad43bb3a08fd8e10208dc8f42561bda8862))
+* only household admins can create, update and delete tasks ([1a73d80](https://github.com/terridb/chorequest-backend/commit/1a73d80dd897de0311338f921e439f3820872560))
+* only household admins can create, update and delete tasks ([7609e10](https://github.com/terridb/chorequest-backend/commit/7609e1079233dfcfb85acbab39a3627b4b655db3))
+
+
+### Bug Fixes
+
+* added a unique index so a household can only have one active goal ([b4815c9](https://github.com/terridb/chorequest-backend/commit/b4815c9c05e0af6ff6145d6419bb0d46a1541abd))
+* added a unique index so a household can only have one active goal ([afa4433](https://github.com/terridb/chorequest-backend/commit/afa44335b96b1ca91a9f1dcdb9e217e20946ac61))
+
 ## [0.6.2](https://github.com/terridb/chorequest-backend/compare/v0.6.1...v0.6.2) (2026-12-08)
 
 
